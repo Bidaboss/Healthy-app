@@ -94,6 +94,8 @@ jobs:
           name: healthy-apk
           path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
+          # Rétention courte : l'APK part déjà sur le Drive à chaque merge, et le quota Actions du compte est de 0,5 Go.
+          retention-days: 2
 
       - name: Publier le schéma de la base et le rapport lint
         if: always()
@@ -104,3 +106,4 @@ jobs:
             app/schemas/
             app/build/reports/
           if-no-files-found: ignore
+          retention-days: 1
